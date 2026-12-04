@@ -4,7 +4,7 @@ This practice storefront brings a Keurig-inspired shopping experience to life wi
 
 ## Live Demo / URL
 
-[[Insert Live URL](https://in-info-web4.luddy.indianapolis.iu.edu/~kelohaya/n315final/#home)]
+[[https://in-info-web4.luddy.indianapolis.iu.edu/~kelohaya/n315final/#home](https://in-info-web4.luddy.indianapolis.iu.edu/~kelohaya/n315final/#home)]
 
 ## What to demo
 
