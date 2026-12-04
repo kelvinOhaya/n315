@@ -1,0 +1,204 @@
+@use 'variables' as theme;
+
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  background: theme.$cream;
+  border-bottom: 1px solid rgba(theme.$espresso, .14);
+
+  .announcement { grid-row: 1; }
+
+  &__skip-link {
+    position: absolute;
+    grid-row: 2 / 3;
+    inset-block-start: .2rem;
+    inset-inline: 0;
+    z-index: 1;
+    justify-self: center;
+    width: max-content;
+    max-width: calc(100% - 1rem);
+    padding: .6rem 1rem;
+    border-radius: 9999px;
+    background: #fff;
+    color: theme.$espresso;
+    box-shadow: 0 .2rem .7rem #0003;
+    font-size: .8rem;
+    text-align: center;
+    text-decoration: none;
+
+    &:not(:focus-visible) { clip-path: inset(50%); }
+    &:focus-visible { outline: 2px solid #2167bd; outline-offset: 2px; }
+  }
+
+  &__main {
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: 'menu brand utilities' 'search search search';
+    align-items: center;
+    gap: .3rem;
+    padding: .25rem clamp(.5rem, 2vw, 1.25rem) .6rem;
+  }
+
+  &__toggle, &__utility, &__search-submit {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-decoration: none;
+  }
+
+  &__toggle, &__utility {
+    min-inline-size: clamp(1.75rem, 9vw, 2.75rem);
+    min-block-size: 2.75rem;
+
+    svg { width: clamp(1.1rem, 6vw, 2rem); height: auto; }
+  }
+
+  &__toggle { grid-area: menu; justify-self: start; }
+
+  &__brand {
+    grid-area: brand;
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  &__wordmark {
+    display: flex;
+    align-items: center;
+    gap: .18em;
+    font-size: clamp(1.1rem, 4.9vw, 1.8rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: .025em;
+  }
+
+  &__brand-dots {
+    width: .16em;
+    height: .16em;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 -.23em currentColor, 0 .23em currentColor;
+  }
+
+  &__alta, &__shipping, &__utility--support, &__utility span, &__search-submit {
+    display: none;
+  }
+
+  &__search {
+    grid-area: search;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 2.75rem;
+    border: 1px solid theme.$border;
+    border-radius: 9999px;
+    background: #fff;
+
+    &:focus-within { outline: 2px solid theme.$espresso; outline-offset: 2px; }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      padding: .6rem .85rem;
+      border: 0;
+      border-radius: inherit;
+      outline: none;
+      background: transparent;
+      color: inherit;
+
+      &::placeholder { color: inherit; opacity: 1; }
+    }
+  }
+
+  &__utilities {
+    grid-area: utilities;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: .15rem;
+
+    form { margin: 0; }
+  }
+
+  &__nav {
+    grid-row: 3;
+    display: none;
+    border-top: 1px solid rgba(theme.$espresso, .14);
+
+    &.is-open { display: block; }
+  }
+
+  &__categories {
+    display: grid;
+    margin: 0;
+    padding: .4rem clamp(.75rem, 2.7vw, 3.25rem);
+    list-style: none;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: .3em;
+      min-height: 2.6rem;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+    }
+
+    svg { width: 1em; height: 1em; flex: none; }
+  }
+
+  &__deal { color: theme.$deal; }
+
+  @media (min-width: theme.$desktop) {
+    &__main {
+      grid-template-areas: 'brand search utilities';
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: clamp(1.25rem, 7vw - 3rem, 10rem);
+      padding: 1.65rem clamp(1.5rem, 2.7vw, 3.25rem) 1.1rem;
+    }
+
+    &__brand { justify-self: start; }
+    &__wordmark { font-size: clamp(1.8rem, 2.35vw, 2.7rem); }
+    &__alta {
+      display: grid;
+      align-content: center;
+      padding-inline-start: .65rem;
+      border-inline-start: 1px solid currentColor;
+      line-height: 1;
+
+      strong { font-size: .76rem; letter-spacing: .045em; }
+      span { font: 1.45rem / .9 Georgia, serif; }
+    }
+
+    &__toggle { display: none; }
+    &__search-submit { display: grid; margin-inline-start: .85rem; }
+    &__search input { padding-inline-start: .65rem; }
+    &__utilities { gap: clamp(.65rem, 1.55vw, 2rem); }
+    &__shipping { display: inline; margin-inline-end: .65rem; font-size: .85rem; }
+    &__utility {
+      display: grid;
+      font-size: .8rem;
+      gap: .15rem;
+
+      span { display: inline; }
+    }
+    &__nav { display: block; border: 0; }
+    &__categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .2rem clamp(.85rem, 2.15vw, 2.65rem);
+      padding-block: .45rem .8rem;
+      font-size: clamp(.84rem, 1.05vw, 1.13rem);
+    }
+  }
+}

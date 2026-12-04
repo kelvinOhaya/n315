@@ -1,0 +1,104 @@
+@use 'variables' as theme;
+
+.account-modal {
+  --account-width: min(calc(100% - 24px), 380px);
+  --account-radius: 10px;
+  position: fixed;
+  inset: var(--account-top, 12px) auto auto var(--account-left, 50%);
+  width: var(--account-width);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--account-radius);
+  overflow: visible;
+  background: #fff;
+  box-shadow: 0 .7rem 2rem #26141130;
+  color: theme.$promo;
+
+  &::backdrop { background: rgba(0, 0, 0, .45); }
+
+  &::before {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: var(--account-caret, 85%);
+    transform: translateX(-50%);
+    border-inline: 9px solid transparent;
+    border-bottom: 9px solid #fff;
+    content: '';
+    pointer-events: none;
+  }
+
+  &__panel {
+    max-height: calc(100dvh - var(--account-top, 12px) - 12px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: inherit;
+  }
+
+  &__intro, &__promo, &__actions { padding: .9rem 1.15rem; }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2rem;
+    padding: 0 .2rem;
+    border: 0;
+    background: transparent;
+    font-size: .88rem;
+
+    span { font-size: 1.35rem; line-height: 1; }
+  }
+
+  &__welcome { margin: .4rem 0 0; font-size: 1rem; font-weight: 650; }
+  &__promo { background: #f6ece4; }
+
+  &__promo-img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-top: .85rem;
+    border-radius: 8px;
+  }
+
+  &__signup {
+    display: block;
+    margin-top: .65rem;
+    font-size: .87rem;
+    text-align: center;
+  }
+
+  &__actions { display: grid; gap: .6rem; }
+
+  &__action {
+    display: grid;
+    place-items: center;
+    min-height: 2.5rem;
+    padding: .45rem .75rem;
+    border: 1px solid theme.$border;
+    border-radius: 9999px;
+    background: #fff;
+    font-size: .87rem;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+
+    &--primary {
+      border-color: theme.$promo;
+      background: theme.$promo;
+      color: #fff;
+      font-weight: 750;
+    }
+  }
+
+  @media (min-width: theme.$desktop) {
+    --account-width: 340px;
+    --account-radius: 8px;
+  }
+}
+
+html:has(.account-modal[open]) { overflow: hidden; }

@@ -1,0 +1,68 @@
+@use 'variables' as theme;
+
+.auth-page {
+  width: min(100% - 2rem, 26rem);
+  margin: 2rem auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid theme.$border;
+  border-radius: .6rem;
+
+  h1 { margin: 0 0 1rem; }
+  form { display: grid; gap: .55rem; }
+
+  input {
+    min-width: 0;
+    padding: .65rem;
+    border: 1px solid theme.$border;
+    border-radius: .35rem;
+
+    &[aria-invalid='true'] { border-color: theme.$deal; }
+  }
+
+  &__modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .35rem;
+    margin-bottom: 1rem;
+    padding: .25rem;
+    border-radius: .6rem;
+    background: theme.$cream;
+
+    button {
+      min-height: 2.5rem;
+      padding: .35rem;
+      border: 0;
+      border-radius: .4rem;
+      background: transparent;
+      font-weight: 700;
+    }
+
+    [aria-pressed='true'] { background: theme.$promo; color: #fff; }
+  }
+
+  &__submit {
+    margin-top: .4rem;
+    padding: .65rem;
+    border: 0;
+    border-radius: 9999px;
+    background: theme.$promo;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  &__prompt {
+    margin-top: .35rem;
+
+    button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+  }
+
+  &__feedback:not(:empty) { margin-top: .75rem; }
+
+  a { display: inline-block; margin-top: 1rem; }
+}

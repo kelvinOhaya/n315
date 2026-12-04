@@ -1,0 +1,89 @@
+@use "variables" as theme;
+
+.hero-banner {
+  background: theme.$forest;
+  color: #fff;
+
+  &__content {
+    padding: 0.65rem 1rem 0.75rem;
+    text-align: center;
+  }
+
+  &__badge,
+  &__photo {
+    display: none;
+  }
+
+  &__heading {
+    max-width: 14ch;
+    margin: 0 auto;
+    font-size: clamp(1.7rem, 8vw, 2.35rem);
+    font-weight: 850;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  &__details {
+    margin-top: 0.45rem;
+    color: #f1f4ef;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  @media (min-width: theme.$compact) {
+    display: grid;
+    grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+    min-height: 235px;
+    width: calc(100% - 2rem);
+    max-width: 1320px;
+    margin-inline: auto;
+    overflow: hidden;
+
+    &__content {
+      z-index: 1;
+      display: grid;
+      justify-items: start;
+      align-content: center;
+      margin-inline-end: -1.25rem;
+      padding: 1.6rem clamp(1.5rem, 3.6vw, 3rem);
+      border-start-end-radius: 1.25rem 50%;
+      border-end-end-radius: 1.25rem 50%;
+      background: theme.$forest;
+      text-align: left;
+    }
+
+    &__badge {
+      display: block;
+      margin-bottom: 0.55rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 0.5rem;
+      background: theme.$yellow;
+      color: theme.$espresso;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+    }
+
+    &__heading {
+      max-width: none;
+      margin: 0;
+      font-size: clamp(2rem, 3.5vw, 2.82rem);
+      text-wrap: initial;
+    }
+
+    &__photo {
+      position: relative;
+      display: block;
+      min-width: 0;
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right center;
+      }
+    }
+  }
+}

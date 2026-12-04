@@ -1,0 +1,94 @@
+@use 'variables' as theme;
+
+.header__cart {
+  position: relative;
+
+  &-count {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: -.2rem;
+    display: grid;
+    place-items: center;
+    min-width: 1.15rem;
+    min-height: 1.15rem;
+    padding-inline: .16rem;
+    border: 1px solid theme.$espresso;
+    border-radius: 9999px;
+    background: theme.$yellow;
+    color: theme.$espresso;
+    font-size: .65rem;
+    line-height: 1;
+  }
+}
+
+.cart {
+  max-width: 66rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  overflow-wrap: anywhere;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  h1, h2 { margin: 0; }
+  h2 { font-size: 1rem; }
+
+  &__items {
+    display: grid;
+    gap: .75rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: minmax(0, 4rem) minmax(0, 1fr);
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: .75rem;
+    border: 1px solid theme.$border;
+    border-radius: .65rem;
+
+    img { width: 100%; height: 4.5rem; object-fit: contain; }
+
+    @media (min-width: theme.$compact) {
+      grid-template-columns: 6rem minmax(0, 1fr) auto;
+      img { height: 5rem; }
+    }
+  }
+
+  &__price {
+    grid-column: 2;
+    font-weight: 700;
+
+    @media (min-width: theme.$compact) { grid-column: auto; }
+  }
+
+  &__empty {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    border-radius: .65rem;
+    background: theme.$cream;
+
+    p { margin-bottom: .75rem; }
+  }
+
+  &__action {
+    display: inline-block;
+    padding: .6rem 1rem;
+    border: 1px solid theme.$promo;
+    border-radius: 9999px;
+    background: #fff;
+    color: theme.$promo;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover { background: theme.$cream; }
+  }
+}

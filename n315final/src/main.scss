@@ -1,0 +1,63 @@
+@use "./sass/variables" as theme;
+@use "./sass/announcement";
+@use "./sass/header";
+@use "./sass/promo-strip";
+@use "./sass/hero-banner";
+@use "./sass/product-grid";
+@use "./sass/product-card";
+@use "./sass/account-modal";
+@use "./sass/logout-modal";
+@use "./sass/auth-page";
+@use "./sass/snackbar";
+@use "./sass/cart";
+
+:root {
+  --header-desktop-query: (min-width: #{theme.$desktop});
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: theme.$espresso;
+  background: #fff;
+}
+
+button,
+input {
+  font: inherit;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+p {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

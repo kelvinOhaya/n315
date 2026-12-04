@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Keurig | Coffee Makers and Coffee</title>
+  </head>
+  <body>
+    <header class="header">
+      <a class="header__skip-link" href="#app">SKIP TO MAIN CONTENT</a>
+      <div class="announcement">
+        <p class="announcement__message">
+          K-Duo® Gen 2 + 4 boxes for under $100 with Keurig Starter Kit.
+          <a href="https://www.keurig.com/search?text=K-Duo%20Gen%202%20Starter%20Kit">SHOP NOW</a>
+        </p>
+        <button class="announcement__dismiss" type="button" aria-label="Dismiss announcement">×</button>
+      </div>
+      <div class="header__main">
+        <button class="header__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="category-nav"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+        <a class="header__brand" href="#home" data-route-default aria-label="Keurig home">
+          <span class="header__wordmark" aria-hidden="true"><span class="header__brand-dots"></span>KEURIG</span>
+          <span class="header__alta" aria-hidden="true"><strong>KEURIG</strong><span>alta</span></span>
+        </a>
+        <form class="header__search" role="search" action="https://www.keurig.com/search">
+          <button class="header__search-submit" type="submit" aria-label="Submit search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></button>
+          <input type="search" name="text" placeholder="Search" aria-label="Search Keurig" required>
+        </form>
+        <div class="header__utilities">
+          <span class="header__shipping">FREE SHIPPING $35+</span>
+          <a class="header__utility header__utility--support" href="https://support.keurig.com/" aria-label="Support"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13v-2a9 9 0 0 1 18 0v2M3 12h4v7H5a2 2 0 0 1-2-2ZM21 12h-4v7h2a2 2 0 0 0 2-2ZM18 19c0 2-2 3-6 3"/></svg><span>Support</span></a>
+          <button class="header__utility" id="account-trigger" type="button" aria-label="Account" aria-haspopup="dialog" aria-expanded="false" aria-controls="account-modal">
+            <svg id="account-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 7a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM3 23a9 9 0 0 1 18 0Z"/></svg>
+            <svg id="logout-icon" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" hidden><path d="M13 5V3H3v18h10v-2M8 12h14m-5-5 5 5-5 5"/></svg>
+            <span>Account</span>
+          </button>
+          <button class="header__utility header__cart" id="cart-trigger" type="button" aria-label="Shopping cart, 0 items" aria-controls="app">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1 2h3l3 15h13l3-11H8M9 22h.01M18 22h.01"/></svg>
+            <span>Cart</span>
+            <b class="header__cart-count" aria-hidden="true">0</b>
+          </button>
+        </div>
+      </div>
+      <nav class="header__nav" id="category-nav" aria-label="Product categories">
+        <ul class="header__categories">
+          <li><a href="https://www.keurig.com/search?text=Coffee%20Makers">Coffee Makers</a></li>
+          <li><a href="https://www.keurig.com/search?text=K-Cup%20Pods">K-Cup Pods</a></li>
+          <li><a href="https://www.keurig.com/search?text=Ground%20Coffee">Ground Coffee</a></li>
+          <li><a href="https://www.keurig.com/search?text=Creamers">Creamers</a></li>
+          <li><a href="https://www.keurig.com/search?text=Accessories">Accessories</a></li>
+          <li><a class="header__deal" href="https://www.keurig.com/search?text=Deals"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 3"/></svg>Deals</a></li>
+          <li><a href="https://www.keurig.com/search?text=Recipes%20%26%20More">Recipes &amp; More</a></li>
+          <li><a href="https://www.keurig.com/search?text=OUTLET"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12 12 2h9v9L11 21ZM17 6h.01"/></svg>OUTLET</a></li>
+          <li><a href="https://www.keurig.com/search?text=Sustainability">Sustainability</a></li>
+          <li><a href="https://www.keurig.com/search?text=Perks">Perks</a></li>
+        </ul>
+      </nav>
+    </header>
+    <dialog class="account-modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-welcome">
+      <div class="account-modal__panel">
+        <div class="account-modal__intro">
+          <button class="account-modal__close" type="button" aria-label="Close account menu" autofocus>
+            <span aria-hidden="true">×</span> Close
+          </button>
+          <h2 class="account-modal__welcome" id="account-welcome">Welcome</h2>
+        </div>
+        <div class="account-modal__promo">
+          <a class="account-modal__action account-modal__action--primary" id="loginBtn" href="#/auth">Sign In or Create Account</a>
+          <img src="./src/assets/auto-delivery-promo.png" alt="Prices Change. Yours Won’t. Lock in today's Auto-Delivery price through 2027. No increases for over a year — guaranteed." class="account-modal__promo-img">
+          <a class="account-modal__signup" href="#/auth?mode=signup">New here? Create an account</a>
+        </div>
+        <div class="account-modal__actions">
+          <a class="account-modal__action" href="https://www.keurig.com/register">Register Coffee Maker</a>
+          <a class="account-modal__action" href="https://support.keurig.com/">Support</a>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="logout-modal" id="logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-heading">
+      <div class="logout-modal__content">
+        <h2 id="logout-heading">Are you sure you want to log out?</h2>
+        <div class="logout-modal__actions">
+          <button class="logout-modal__button" type="button" data-logout-cancel autofocus>Cancel</button>
+          <button class="logout-modal__button logout-modal__button--confirm" type="button" data-logout-confirm>Yes</button>
+        </div>
+      </div>
+    </dialog>
+    <section class="promo-strip" aria-label="Current offers">
+      <div class="promo-strip__viewport">
+        <button class="promo-strip__arrow promo-strip__arrow--previous" type="button" aria-label="Previous offer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 4-8 8 8 8"/></svg></button>
+        <ul class="promo-strip__offers" id="promo-offers">
+          <li class="promo-strip__offer is-active">
+            <p>LIMITED TIME</p>
+            <p>K-Supreme® Gen 2 only $29.99 in a Keurig® Starter Kit</p>
+            <p>Ends 12/8. <a href="https://www.keurig.com/search?text=K-Supreme%20Gen%202%20Starter%20Kit" aria-label="See Details for offer 1">See Details</a></p>
+          </li>
+          <li class="promo-strip__offer">
+            <p>$10.49 per box on 1st Auto-Delivery Order</p>
+            <p>Use code JOYBREW</p>
+            <p>Ends 12/16. <a href="https://www.keurig.com/search?text=Auto-Delivery" aria-label="See Details for offer 2">See Details</a></p>
+          </li>
+          <li class="promo-strip__offer">
+            <p>Up to 50% off Coffee Makers + Accessories</p>
+            <p>Use code CYBERBREWZ</p>
+            <p>Ends 12/8. <a href="https://www.keurig.com/search?text=Coffee%20Makers%20and%20Accessories" aria-label="See Details for offer 3">See Details</a></p>
+          </li>
+          <li class="promo-strip__offer">
+            <p>$12.99 per box of 20–24ct K-Cup® pods</p>
+            <p>Use code BREWKCUP</p>
+            <p>Ends 12/16. <a href="https://www.keurig.com/search?text=K-Cup%20Pods" aria-label="See Details for offer 4">See Details</a></p>
+          </li>
+        </ul>
+        <button class="promo-strip__arrow promo-strip__arrow--next" type="button" aria-label="Next offer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+      <div class="promo-strip__pagination" role="group" aria-label="Choose an offer">
+        <button class="promo-strip__dot" type="button" aria-label="Show offer 1" aria-controls="promo-offers" aria-current="true"></button>
+        <button class="promo-strip__dot" type="button" aria-label="Show offer 2" aria-controls="promo-offers"></button>
+        <button class="promo-strip__dot" type="button" aria-label="Show offer 3" aria-controls="promo-offers"></button>
+        <button class="promo-strip__dot" type="button" aria-label="Show offer 4" aria-controls="promo-offers"></button>
+      </div>
+    </section>
+    <main id="app" tabindex="-1">
+      <section class="hero-banner" aria-labelledby="hero-heading">
+        <div class="hero-banner__content">
+          <p class="hero-banner__badge">CYBER WEEK SAVINGS</p>
+          <h1 class="hero-banner__heading" id="hero-heading">Up to 50% off coffee makers</h1>
+          <p class="hero-banner__details">Details apply. Ends 12/8.</p>
+        </div>
+        <picture class="hero-banner__photo">
+          <source media="(width < 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <img src="/cyber-week-coffee-maker.png" alt="">
+        </picture>
+      </section>
+      <section class="product-grid" aria-label="Compare coffee makers">
+        <button class="product-grid__sort" type="button" disabled>Sort &amp; Filter</button>
+        <ul class="product-grid__cards"></ul>
+      </section>
+    </main>
+    <div class="snackbar">
+      <p class="snackbar__message" role="status" aria-live="polite" aria-atomic="true"></p>
+      <button class="snackbar__dismiss" type="button" aria-label="Dismiss notification" hidden>×</button>
+    </div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
